@@ -56,27 +56,27 @@ public class SampleDataInitializer implements CommandLineRunner {
                                 "Alex Morgan", 29, "Other", "alex.morgan@example.com", "12 Sukhumvit Road, Bangkok",
                                 "0812345678"));
 
-                Address address = new AddressRequest(user.getId(), "12 Sukhumvit Road", "Bangkok", "Bangkok",
-                                "101100", "Home", true).toEntity();
+                Address address = new AddressRequest(user.getId(), "12 cambodia Road", "PhnomPenh", "Cambodia",
+                                "12309", "Home", true).toEntity();
                 address.setUser(user);
                 addressRepository.save(address);
 
                 Restaurant restaurant = new Restaurant();
-                restaurant.setRestaurantName("Bangkok Kitchen");
+                restaurant.setRestaurantName("Cambodia Kitchen");
                 restaurant.setOwner(user);
                 restaurant.setOwnerName(user.getName());
-                restaurant.setDescription("Thai comfort food made fresh to order.");
-                restaurant.setCuisineType("Thai");
+                restaurant.setDescription("Cambodia comfort food made fresh to order.");
+                restaurant.setCuisineType("Khmer");
                 restaurant.setContactNumber("021234567");
-                restaurant.setAddress("88 Sukhumvit Road");
-                restaurant.setCity("Bangkok");
+                restaurant.setAddress("205 Cambodia Road");
+                restaurant.setCity("Phnom Penh");
                 restaurant.setOpen(true);
                 restaurant.setRating(new BigDecimal("4.7"));
                 restaurant = restaurantRepository.save(restaurant);
 
                 MenuItem menuItem = new MenuItem();
-                menuItem.setName("Pad Thai");
-                menuItem.setDescription("Stir-fried rice noodles with tamarind, egg, and peanuts.");
+                menuItem.setName("Kuy Teav");
+                menuItem.setDescription("noodles with tamarind, egg, and peanuts.");
                 menuItem.setCategory("Noodles");
                 menuItem.setPrice(new BigDecimal("120.00"));
                 menuItem.setAvailable(true);

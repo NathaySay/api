@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 import com.demo.address.Address;
 import com.demo.address.AddressRepository;
@@ -47,7 +46,6 @@ public class SampleDataInitializer implements CommandLineRunner {
         }
 
         @Override
-        @Transactional
         public void run(String... args) {
                 if (userRepository.count() > 0)
                         return;

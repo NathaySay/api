@@ -40,7 +40,7 @@ class DemoApplicationTests {
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
 						{"name":"Margherita Pizza","description":"Tomato, mozzarella, and basil",
-						"category":"Pizza","price":12.50,"available":true}
+						"category":"Pizza","price":12.50,"available":true,"restaurantId":1}
 						"""))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.name").value("Margherita Pizza"))
@@ -54,7 +54,7 @@ class DemoApplicationTests {
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
 						{"name":"Margherita Pizza","description":"Add extra basil",
-						"category":"Pizza","price":13.00,"available":false}
+						"category":"Pizza","price":13.00,"available":false,"restaurantId":1}
 						"""))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.available").value(false))

@@ -1,36 +1,24 @@
 package com.demo.user;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "user_profile")
+@Document(collection = "users")
 public class UserProfile {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // auto-increment PK
     private Long id;
 
-    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(nullable = false)
     private int age;
 
-    @Column(nullable = false, length = 10)
     private String gender;
 
-    @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false, length = 255)
     private String address;
 
-    @Column(name = "phone_number", nullable = false, unique = true, length = 20)
     private String phoneNumber;
 
     protected UserProfile() {
@@ -48,6 +36,10 @@ public class UserProfile {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getName() {

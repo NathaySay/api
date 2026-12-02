@@ -2,8 +2,8 @@ package com.demo.auth;
 
 import java.util.Optional;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.mongodb.repository.MongoRepository;
 
-public interface AuthAccountRepository extends JpaRepository<AuthAccount, Long> {
+public interface AuthAccountRepository extends MongoRepository<AuthAccount, Long> {
     Optional<AuthAccount> findByUserEmailIgnoreCase(String email);
 }

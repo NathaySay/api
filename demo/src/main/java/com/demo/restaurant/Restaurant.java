@@ -3,72 +3,47 @@ package com.demo.restaurant;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.Table;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.demo.user.UserProfile;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "restaurants")
+@Document(collection = "restaurants")
 public class Restaurant {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long restaurantId;
 
-    @Column(nullable = false, length = 100)
     private String restaurantName;
 
     @JsonIgnore
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "owner_id", nullable = false)
+    @DBRef
     private UserProfile owner;
 
-    @Column(nullable = false, length = 150)
     private String ownerName;
 
-    @Column(nullable = false, length = 300)
     private String description;
 
-    @Column(nullable = false, length = 100)
     private String cuisineType;
 
-    @Column(nullable = false, length = 20)
     private String contactNumber;
 
-    @Column(nullable = false, length = 255)
     private String address;
 
-    @Column(nullable = false, length = 100)
     private String city;
 
-    @Column(nullable = false, precision = 2, scale = 1)
     private BigDecimal rating = BigDecimal.ZERO;
 
-    @Column(nullable = false)
     private boolean open;
 
-    @Column(name = "image_url", length = 500)
     private String imageUrl;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
     public Restaurant() {}
 
-    @PrePersist
-    void beforeInsert() {
-        if (createdAt == null) createdAt = LocalDateTime.now();
-    }
-
     public Long getRestaurantId() { return restaurantId; }
+    public void setRestaurantId(Long restaurantId) { this.restaurantId = restaurantId; }
     public Long getId() { return restaurantId; }
     public String getRestaurantName() { return restaurantName; }
     public void setRestaurantName(String restaurantName) { this.restaurantName = restaurantName; }

@@ -2,43 +2,28 @@ package com.demo.address;
 
 import com.demo.user.UserProfile;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "address")
+@Document(collection = "addresses")
 public class Address {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    @DBRef
     private UserProfile user;
 
-    @Column(nullable = false, length = 100)
     private String street;
 
-    @Column(nullable = false, length = 100)
     private String city;
 
-    @Column(nullable = false, length = 100)
     private String state;
 
-    @Column(nullable = false, length = 6)
     private String pincode;
 
-    @Column(nullable = false, length = 100)
     private String label;
 
-    @Column(name = "is_default", nullable = false)
     private boolean isDefault;
 
     protected Address() {
@@ -46,6 +31,10 @@ public class Address {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public Long getUserId() {

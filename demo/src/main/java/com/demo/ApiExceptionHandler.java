@@ -3,7 +3,6 @@ package com.demo;
 import java.sql.SQLException;
 import java.util.Locale;
 
-import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,9 +39,6 @@ public class ApiExceptionHandler {
 
     private String findSqlState(Throwable throwable) {
         for (Throwable cause = throwable; cause != null; cause = cause.getCause()) {
-            if (cause instanceof ConstraintViolationException violation) {
-                return violation.getSQLException().getSQLState();
-            }
             if (cause instanceof SQLException sqlException) {
                 return sqlException.getSQLState();
             }

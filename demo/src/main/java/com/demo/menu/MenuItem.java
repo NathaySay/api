@@ -5,42 +5,28 @@ import java.math.BigDecimal;
 import com.demo.restaurant.Restaurant;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.DBRef;
+import org.springframework.data.mongodb.core.mapping.Document;
 
-@Entity
-@Table(name = "menu_items")
+@Document(collection = "menu_items")
 public class MenuItem {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
-	@Column(nullable = false, length = 120)
 	private String name;
 
-	@Column(length = 1000)
 	private String description;
 
-	@Column(nullable = false, length = 60)
 	private String category;
 
-	@Column(nullable = false, precision = 10, scale = 2)
 	private BigDecimal price;
 
-	@Column(nullable = false)
 	private boolean available;
 
 	@JsonIgnore
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
-	@JoinColumn(name = "restaurant_id", nullable = false)
+	@DBRef
 	private Restaurant restaurant;
 
 	public MenuItem() {
@@ -48,6 +34,10 @@ public class MenuItem {
 
 	public Long getId() {
 		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
 	}
 
 	public String getName() {

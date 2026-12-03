@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .hasAuthority("SCOPE_ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/menu-items/**", "/api/restaurant/**")
                         .hasAuthority("SCOPE_ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/user-profiles").permitAll()
                         .requestMatchers("/api/user-profiles/**").hasAuthority("SCOPE_ADMIN")
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));

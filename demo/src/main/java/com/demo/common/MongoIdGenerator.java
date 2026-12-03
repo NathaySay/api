@@ -43,11 +43,11 @@ public class MongoIdGenerator extends AbstractMongoEventListener<Object> {
         } else if (source instanceof Delivery entity && entity.getDeliveryId() == null) {
             entity.setDeliveryId(nextId("deliveries"));
         } else if (source instanceof MenuItem entity && entity.getId() == null) {
-            entity.setId(nextId("menu_items"));
+            entity.setId(nextId("menu-items"));
         } else if (source instanceof Order entity && entity.getOrderId() == null) {
             entity.setOrderId(nextId("orders"));
         } else if (source instanceof OrderItem entity && entity.getId() == null) {
-            entity.setId(nextId("order_items"));
+            entity.setId(nextId("order-items"));
         } else if (source instanceof Payment entity && entity.getPaymentId() == null) {
             entity.setPaymentId(nextId("payments"));
         } else if (source instanceof Restaurant entity && entity.getRestaurantId() == null) {
